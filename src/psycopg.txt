@@ -1,0 +1,31 @@
+A biblioteca psycopg2 fornece métodos em seus objetos principais (Connection e Cursor) para interagir com o banco de dados.
+Abaixo está uma lista detalhada dos métodos Python mais comuns da biblioteca, organizados por contexto de uso:
+Métodos do Objeto Connection (conn)
+O objeto de conexão gerencia a sessão geral com o banco de dados.
+Método Python	Descrição
+conn.cursor()	Cria e retorna um novo objeto Cursor, que é usado para executar comandos SQL.
+conn.commit()	Confirma a transação atual no banco de dados, tornando permanentes quaisquer INSERT, UPDATE, DELETE, etc.
+conn.rollback()	Reverte a transação atual, desfazendo quaisquer alterações pendentes desde o último commit() ou início da transação.
+conn.close()	Fecha a conexão com o banco de dados. Nenhuma outra operação pode ser realizada após fechar a conexão.
+conn.set_isolation_level(level)	Define o nível de isolamento da transação (ex: ISOLATION_LEVEL_SERIALIZABLE).
+conn.reset()	Redefine o estado da conexão.
+conn.status	Atributo que retorna o status atual da conexão.
+Métodos do Objeto Cursor (cur)
+O objeto cursor é a interface principal para a execução de comandos SQL e recuperação de dados.
+Método Python	Descrição
+cur.execute(sql, [vars])	Executa uma única instrução SQL. Opcionalmente, aceita uma tupla ou lista de variáveis para parametrização (%s).
+cur.executemany(sql, vars_list)	Executa a mesma instrução SQL repetidamente para todos os itens em uma lista de listas/tuplas. Mais eficiente para inserções em massa.
+cur.fetchone()	Recupera a próxima linha do resultado de uma consulta (SELECT). Retorna uma tupla ou None se não houver mais dados.
+cur.fetchmany(size=cursor.arraysize)	Recupera um número limitado de linhas (size, por padrão 1) do resultado. Retorna uma lista de tuplas.
+cur.fetchall()	Recupera todas as linhas restantes do conjunto de resultados de uma consulta. Retorna uma lista de tuplas (vazia se não houver mais linhas).
+cur.close()	Fecha o cursor. O objeto cursor não pode mais ser usado, mas a conexão (conn) permanece aberta.
+cur.scroll(value, mode='relative')	Move a posição do cursor em um resultado, útil para cursores "deslizantes" (scrollable cursors).
+cur.description	Atributo que retorna informações sobre as colunas do resultado da última consulta (nome, tipo, etc.).
+cur.rowcount	Atributo que retorna o número de linhas afetadas por um comando DML (INSERT, UPDATE, DELETE) ou o número de linhas retornadas por um SELECT.
+cur.mogrify(sql, [vars])	Formata uma query SQL com parâmetros, mas não a executa. Útil para depuração ou logging.
+Funções e Atributos Globais da Biblioteca psycopg2
+Função/Atributo Python	Descrição
+psycopg2.connect(...)	A função principal para iniciar uma nova conexão.
+psycopg2.errors	Módulo que contém classes para tratar erros específicos do PostgreSQL.
+psycopg2.DatabaseError	Exceção geral de erro de banco de dados.
+psycopg2.IntegrityError	Exceção específica para erros de integridade referencial (ex: chave única duplicada).
